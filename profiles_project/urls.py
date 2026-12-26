@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('profiles_api.urls')),
-    path('data/', include('dataentry.urls'))
+    path('data/', include('dataentry.urls')),
+    path('celery-test/', views.celery_test)
 ]
